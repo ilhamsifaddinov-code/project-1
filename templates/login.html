@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-4 card-gym p-5 shadow-lg">
+        <h2 class="text-gold fw-bold text-center mb-4">KİRİW</h2>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            
+            <div class="mb-3">
+                <label class="text-gold small fw-bold">USERNAME (LOGIN)</label>
+                <input type="text" name="username" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <div class="mb-4">
+                <label class="text-gold small fw-bold">PAROL</label>
+                <input type="password" name="password" class="form-control bg-dark text-white border-secondary" required>
+            </div>
+            <button class="btn btn-iron w-100">KİRİW</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

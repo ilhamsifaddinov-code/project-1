@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card-gym p-5 text-center border-gold border-2">
+                <i class="bi bi-shield-check display-1 text-gold mb-3"></i>
+                <h2 class="oswald fw-bold text-white mb-1">{{ member.full_name }}</h2>
+                <p class="text-muted">@{{ member.username }}</p>
+                <hr class="border-secondary">
+                <div class="py-3">
+                    <h5 class="text-gold oswald">STATUS:</h5>
+                    {% if sub and sub.payment_status == 'Tólendi' %}
+                        <div class="display-6 fw-bold text-success">AKTİV</div>
+                        <p class="text-muted mt-2 small text-uppercase">Pitedi: {{ sub.end_date.strftime('%d.%m.%Y') }}</p>
+                    {% else %}
+                        <div class="display-6 fw-bold text-danger">AKTİV EMES</div>
+                    {% endif %}
+                </div>
+                <div class="mt-4 p-2 bg-dark rounded border border-secondary">
+                    <small class="text-muted">Tekserildi: {{ now.strftime('%H:%M | %d.%m.%Y') }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

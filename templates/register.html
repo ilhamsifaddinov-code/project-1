@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-5 card-gym p-5 shadow-lg">
+        <h2 class="text-center fw-bold text-warning mb-4 oswald">Aǵza bolıw</h2>
+        <form method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-3">
+                <label class="text-warning small fw-bold">ATÍ-JÓNİŃİZ</label>
+                <input type="text" name="full_name" class="form-control bg-dark text-white border-secondary" onfocus="showH('Rásmiy atıńızdı jazıń.')" required>
+            </div>
+            <div class="mb-3">
+                <label class="text-warning small fw-bold">USERNAME</label>
+                <input type="text" name="username" class="form-control bg-dark text-white border-secondary" onfocus="showH('Jeke loginińiz (mısalı: batir_pro)')" required>
+            </div>
+            <div class="mb-4">
+                <label class="text-warning small fw-bold">PAROL</label>
+                <input type="password" name="password" class="form-control bg-dark text-white border-secondary" onfocus="showH('Keminde 6 belgili parol jazıń.')" required>
+            </div>
+            <div id="hb" class="alert alert-info py-2 small d-none"></div>
+            <button class="btn btn-iron w-100 fw-bold">DİZİMNEN ÓTİW</button>
+        </form>
+    </div>
+</div>
+<script>
+function showH(t) { let b = document.getElementById('hb'); b.classList.remove('d-none'); b.innerText = t; }
+</script>
+{% endblock %}

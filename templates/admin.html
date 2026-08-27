@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5">
+        <h2 class="oswald text-gold display-4 fw-bold">ADMIN DASHBOARD</h2>
+        <p class="text-muted">Barlıq tólemlerdi basqarıw hám tastıyıqlaw orayı.</p>
+    </div>
+
+    <div class="card bg-dark border-secondary mb-5 shadow-lg">
+        <div class="card-header bg-primary text-white fw-bold">ZAL ABONEMENTLERİ</div>
+        <div class="table-responsive p-3">
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                    <tr><th>Oqıwshı</th><th>Paket</th><th>Chek</th><th>Amal</th></tr>
+                </thead>
+                <tbody>
+                    {% for en in enrolls %}
+                    <tr>
+                        <td>{{ en.user_obj.full_name }}<br><small class="text-muted">@{{ en.user_obj.username }}</small></td>
+                        <td>{{ en.course.title }}</td>
+                        <td>
+                            {% if en.check_image %}
+                            <a href="{{ url_for('static', filename='checks/' + en.check_image) }}" target="_blank" class="btn btn-sm btn-info text-white fw-bold">KÓRİW</a>
+                            {% else %}<span class="text-muted small">Joq</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if en.payment_status == 'Tekserilmekte' %}
+                            <a href="/admin/confirm_gym/{{ en.id }}" class="btn btn-sm btn-success fw-bold">TASTÍYÍQLAW</a>
+                            {% else %}<span class="badge bg-secondary">{{ en.payment_status }}</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card bg-dark border-secondary shadow-lg">
+        <div class="card-header bg-warning text-dark fw-bold">SHOP TÓLEMLERİ</div>
+        <div class="table-responsive p-3">
+            <table class="table table-dark table-hover align-middle">
+                <thead>
+                    <tr><th>Student</th><th>Tovar</th><th>Chek</th><th>Amal</th></tr>
+                </thead>
+                <tbody>
+                    {% for o in orders %}
+                    <tr>
+                        <td>{{ o.user_obj.full_name }}</td>
+                        <td>{{ o.product.name }}</td>
+                        <td>
+                            {% if o.check_image %}
+                            <a href="{{ url_for('static', filename='checks/' + o.check_image) }}" target="_blank" class="btn btn-sm btn-info text-white fw-bold">KÓRİW</a>
+                            {% else %}<span class="text-muted small">Joq</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if o.payment_status == 'Tekserilmekte' %}
+                            <a href="/admin/confirm_prod/{{ o.id }}" class="btn btn-sm btn-success fw-bold">TASTÍYÍQLAW</a>
+                            {% else %}<span class="badge bg-secondary">{{ o.payment_status }}</span>{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

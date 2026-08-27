@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-md-6">
+        <div class="card-gym p-5 shadow-lg border-0 animate-up">
+            <h3 class="fw-bold text-gold mb-4 text-center oswald">KURS USHÍN TÓLEW</h3>
+
+            <div class="bg-dark p-3 rounded mb-4 border border-secondary">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted small">Abonement:</span>
+                    <span class="fw-bold text-white">{{ enr.course.title }}</span>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted small">Summa:</span>
+                    <span class="fw-bold text-warning">{{ enr.course.price }} som</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted small">Múddeti:</span>
+                    <span class="text-white">{{ enr.course.duration }}</span>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                
+                <h6 class="text-gold fw-bold mb-3 small">TÓLEW SİSTEMASÍN SAYLAŃ:</h6>
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <input type="radio" class="btn-check" name="pay_method" id="payme" value="Payme" required onclick="updateCard('8600 1234 5678 9012')">
+                        <label class="btn btn-outline-warning w-100 py-3 fw-bold" for="payme">PAYME</label>
+                    </div>
+                    <div class="col-6">
+                        <input type="radio" class="btn-check" name="pay_method" id="xazna" value="Xazna" onclick="updateCard('9860 0000 1111 2222')">
+                        <label class="btn btn-outline-info w-100 py-3 fw-bold" for="xazna">XAZNA</label>
+                    </div>
+                </div>
+
+                <div id="cardBox" class="alert alert-light bg-white text-dark py-2 text-center d-none mb-4">
+                    <small class="text-muted d-block">Karta nomeri:</small>
+                    <strong id="cardNum" class="fs-5"></strong>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-gold small fw-bold">TÓLEW CHEKİN JÚKLEŃ (FOTO):</label>
+                    <input type="file" name="check_file" class="form-control bg-dark text-white border-secondary" accept="image/*" required>
+                </div>
+
+                <button class="btn btn-iron w-100 py-3 shadow-glow">TÓLEMDİ TASTÍYÍQLAW</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function updateCard(num) {
+    document.getElementById('cardBox').classList.remove('d-none');
+    document.getElementById('cardNum').innerText = num;
+}
+</script>
+{% endblock %}

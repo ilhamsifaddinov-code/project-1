@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }} - Satıp Alıw{% endblock %}
+
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 reveal">
+            <div class="bg-black p-5 rounded-4 shadow-lg border border-secondary text-center position-relative overflow-hidden card-gym" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1" style="transform-style: preserve-3d;">
+                
+                <h3 class="text-gold fw-bold mb-4 oswald" style="transform: translateZ(20px);">ANKETANÍ TOLTÍRÍŃ</h3>
+                <p class="text-muted oswald" style="transform: translateZ(20px);">Paket: <b class="text-white">{{ course.title }}</b></p>
+                
+                <form action="/enroll/{{ course.id }}" method="POST" style="transform: translateZ(30px);" class="text-start">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label class="text-gold small fw-bold">SALMAǴÍŃÍZ (KG)</label>
+                        <input type="number" name="weight" class="form-control bg-dark text-white border-secondary" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="text-gold small fw-bold">MAQSETİŃİZ</label>
+                        <input type="text" name="goal" class="form-control bg-dark text-white border-secondary" placeholder="Mısalı: Arıqlaw" required>
+                    </div>
+                    
+                    <button class="btn btn-gold w-100 py-3 mt-3 fw-bold oswald magnetic-btn">ANKETANÍ JİBERİW</button>
+                </form>
+            </div>
+            <div class="text-center mt-4">
+                <a href="{{ url_for('index') }}" class="text-white text-decoration-none small opacity-50 hover-opacity-100"><i class="bi bi-arrow-left me-1"></i> Artqa qayıtıw</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

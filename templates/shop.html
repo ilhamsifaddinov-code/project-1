@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold oswald text-gold">SPORT SHOP</h2>
+        <p class="text-muted">Premium vitaminler hám sportivniy pitanie.</p>
+    </div>
+    <div class="row g-4">
+        {% for p in products %}
+        <div class="col-md-4 reveal">
+            <div class="card-gym h-100 p-5 text-center" data-tilt data-tilt-max="5" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.2" style="transform-style: preserve-3d;">
+                <div style="transform: translateZ(40px);">
+                    <i class="bi bi-box-seam text-gold display-1 mb-4 d-block"></i>
+                    <h4 class="fw-bold text-white mb-2">{{ p.name }}</h4>
+                    <h2 class="text-gold fw-bold mb-4">{{ p.price }} <small class="fs-6 text-muted">som</small></h2>
+                    <a href="/order_product/{{ p.id }}" class="btn btn-gold w-100 py-3 mt-3">ZAKAZ BERİW</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

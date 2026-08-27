@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center py-5 mt-5">
+    <div class="col-md-6">
+        <div class="card-gym p-5 shadow-lg border-0">
+            <h3 class="fw-bold text-gold mb-4 text-center oswald">SHOP - TÓLEW</h3>
+            <div class="bg-dark p-3 rounded mb-4 border border-secondary text-center">
+                <p class="text-muted mb-1 small">Sizdıń buyırtpańız:</p>
+                <h4 class="text-white fw-bold">{{ order.product.name }}</h4>
+                <h3 class="text-gold fw-bold">{{ order.product.price }} som</h3>
+            </div>
+            <form method="POST" enctype="multipart/form-data">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-4">
+                    <label class="form-label text-gold small fw-bold">TÓLEW CHEKİN JÚKLEŃ:</label>
+                    <input type="file" name="check_file" class="form-control" accept="image/*" required>
+                </div>
+                <button class="btn btn-gold w-100 py-3 fw-bold shadow-glow">CHEKTİ JİBERİW</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
